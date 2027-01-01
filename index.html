@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kibby Store - Top Up Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Poppins,sans-serif}
+header{background:#1a1a1a;padding:22px;text-align:center;border-bottom:3px solid #e50920}
+header h1{font-family:Orbitron,sans-serif;color:#ff263c;margin:0}
+header p{color:#aaa;margin:8px 0 0}
+main{max-width:900px;margin:auto;padding:22px}
+h2{color:#ff263c}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.game{background:#202020;padding:18px;border:1px solid #444;border-radius:12px;text-align:center}
+.game strong{display:block;margin-top:8px}
+form{background:#202020;padding:20px;border-radius:12px;margin-top:25px}
+label{display:block;margin:14px 0 6px}
+input,select{width:100%;padding:13px;border-radius:7px;border:1px solid #555;background:#111;color:white;font:inherit}
+button{margin-top:20px;width:100%;padding:14px;border:0;border-radius:8px;background:#e50920;color:white;font-weight:bold;font-size:16px}
+footer{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>KIBBY STORE</h1>
+<p>Tempat Top Up Game Favorit Kamu</p>
+</header>
+<main>
+<h2>🎮 Pilih Game</h2>
+<div class="games">
+<div class="game">⚔️<strong>Mobile Legends</strong></div>
+<div class="game">🔥<strong>Free Fire</strong></div>
+<div class="game">🎯<strong>PUBG Mobile</strong></div>
+<div class="game">✨<strong>Genshin Impact</strong></div>
+<div class="game">🧱<strong>Roblox</strong></div>
+</div>
+<form id="topup">
+<h2>Formulir Top Up</h2>
+<label>Pilih Game</label>
+<select id="game" required>
+<option value="">-- Pilih Game --</option>
+<option>Mobile Legends</option>
+<option>Free Fire</option>
+<option>PUBG Mobile</option>
+<option>Genshin Impact</option>
+<option>Roblox</option>
+</select>
+<label>User ID</label>
+<input id="uid" placeholder="Masukkan User ID" required>
+<label>Server ID (jika ada)</label>
+<input id="server" placeholder="Masukkan Server ID">
+<label>Nominal Top Up</label>
+<select id="nominal" required>
+<option value="">-- Pilih Nominal --</option>
+<option>Nominal 1</option>
+<option>Nominal 2</option>
+<option>Nominal 3</option>
+</select>
+<label>Metode Pembayaran</label>
+<select id="payment" required>
+<option value="">-- Pilih Pembayaran --</option>
+<option>Transfer Bank</option>
+<option>QRIS</option>
+<option>E-Wallet</option>
+</select>
+<button type="submit">Buat Pesanan</button>
+<p id="message"></p>
+</form>
+</main>
+<footer>© 2027 KIBBY STORE</footer>
+<script>
+document.getElementById("topup").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent="Formulir berhasil diisi. Ini masih demo, pesanan belum diproses.";
+});
+</script>
+</body>
+</html>

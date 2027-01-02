@@ -403,4 +403,54 @@ document.getElementById("formTopup").addEventListener("submit", function(e) {
   );
 });
 </script>
+
+<section id="order" style="padding:25px;color:white;background:#111;">
+  <h2 style="color:#ff2929;text-align:center;">
+    FORM TOP UP KIBBY STORE
+  </h2>
+
+  <form id="formTopup">
+    <label>Pilih Game</label>
+    <select id="game" required>
+      <option value="">Pilih Game</option>
+      <option>Mobile Legends</option>
+      <option>Free Fire</option>
+      <option>PUBG Mobile</option>
+      <option>Genshin Impact</option>
+      <option>Roblox</option>
+    </select>
+
+    <label>ID Game</label>
+    <input id="idGame" placeholder="Masukkan ID Game" required>
+
+    <label>Nominal Top Up</label>
+    <select id="nominal" required>
+      <option value="">Pilih Nominal</option>
+      <option>Nominal 1</option>
+      <option>Nominal 2</option>
+      <option>Nominal 3</option>
+    </select>
+
+    <button type="submit">PESAN SEKARANG</button>
+  </form>
+</section>
+
+<script>
+document.getElementById("formTopup").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const game = document.getElementById("game").value;
+  const id = document.getElementById("idGame").value;
+  const nominal = document.getElementById("nominal").value;
+
+  const pesan = "PESANAN KIBBY STORE\nGame: " + game +
+    "\nID Game: " + id + "\nNominal: " + nominal;
+
+  window.open(
+    "https://wa.me/6288210649854?text=" +
+    encodeURIComponent(pesan),
+    "_blank"
+  );
+});
+</script>
 </html>

@@ -3,6 +3,7 @@ const express = require("express");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const Database = require("better-sqlite3");
+const supabase = require("./supabase");
 const crypto = require("crypto");
 const path = require("path");
 

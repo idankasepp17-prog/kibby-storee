@@ -376,4 +376,32 @@ footer strong{
 </footer>
 
 </body>
+  
+<script>
+function pilih(nama) {
+  document.getElementById("game").value = nama;
+  document.getElementById("formTopup").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+document.getElementById("formTopup").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const game = document.getElementById("game").value;
+  const idGame = document.querySelector('input[placeholder="Masukkan ID Game"]').value;
+  const nominal = document.querySelectorAll("#formTopup select")[1].value;
+
+  const pesan = "PESANAN KIBBY STORE\n" +
+    "Game: " + game + "\n" +
+    "ID Game: " + idGame + "\n" +
+    "Nominal: " + nominal;
+
+  window.open(
+    "https://wa.me/6288210649854?text=" + encodeURIComponent(pesan),
+    "_blank"
+  );
+});
+</script>
+
 </html>

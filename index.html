@@ -268,46 +268,53 @@ footer strong {
   <a href="#games" class="btn">PILIH GAME SEKARANG</a>
 </section>
 
-<section class="container" id="games">
-  <h2 class="title">PILIH <span>GAME</span></h2>
+<section class="container" id="order">
+  <h2 class="title">FORM <span>TOP UP</span></h2>
 
-  <div class="games">
+  <div class="form-box">
+    <form id="formTopup">
 
-    <div class="game">
-      <div class="game-icon">⚔️</div>
-      <h3>MOBILE LEGENDS</h3>
-      <p>Diamond MLBB</p>
-      <button onclick="pilihGame('Mobile Legends')">PILIH</button>
-    </div>
+      <label>Game</label>
+      <select id="game" required>
+        <option value="">Pilih Game</option>
+        <option>Mobile Legends</option>
+        <option>Free Fire</option>
+        <option>PUBG Mobile</option>
+        <option>Genshin Impact</option>
+        <option>Roblox</option>
+      </select>
 
-    <div class="game">
-      <div class="game-icon">🔥</div>
-      <h3>FREE FIRE</h3>
-      <p>Diamond FF</p>
-      <button onclick="pilihGame('Free Fire')">PILIH</button>
-    </div>
+      <label>Pilih Produk dan Harga</label>
+      <select id="product" required>
+        <option value="">Memuat produk...</option>
+      </select>
 
-    <div class="game">
-      <div class="game-icon">🎯</div>
-      <h3>PUBG MOBILE</h3>
-      <p>UC PUBG</p>
-      <button onclick="pilihGame('PUBG Mobile')">PILIH</button>
-    </div>
+      <label>ID Game / User ID</label>
+      <input id="idGame" required placeholder="Masukkan ID Game">
 
-    <div class="game">
-      <div class="game-icon">✨</div>
-      <h3>GENSHIN IMPACT</h3>
-      <p>Genesis Crystal</p>
-      <button onclick="pilihGame('Genshin Impact')">PILIH</button>
-    </div>
+      <label>Server / Zone ID</label>
+      <input id="server" placeholder="Masukkan Server ID jika diperlukan">
 
-    <div class="game">
-      <div class="game-icon">🎮</div>
-      <h3>ROBLOX</h3>
-      <p>Robux</p>
-      <button onclick="pilihGame('Roblox')">PILIH</button>
-    </div>
+      <label>Nomor WhatsApp</label>
+      <input id="contact" type="tel" placeholder="Nomor WhatsApp kamu">
 
+      <label>Metode Pembayaran</label>
+      <select id="payment" required>
+        <option value="">Pilih Pembayaran</option>
+        <option value="dana">DANA</option>
+        <option value="ovo">OVO</option>
+        <option value="gopay">GoPay</option>
+        <option value="bank_transfer">Transfer Bank</option>
+        <option value="qris">QRIS</option>
+      </select>
+
+      <button class="submit" type="submit">
+        BUAT PESANAN
+      </button>
+
+      <p id="statusPesanan" style="margin-top:15px;text-align:center;color:#fff"></p>
+
+    </form>
   </div>
 </section>
 

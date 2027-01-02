@@ -395,43 +395,112 @@ footer strong {
 </footer>
 
 <script>
+let daftarProduk = [];
+
 function pilihGame(nama) {
   document.getElementById("game").value = nama;
+  tampilkanProduk();
 
-  document.getElementById("order").scrollIntoView({
+  document.getElementById("pesanan").scrollIntoView({
     behavior: "smooth"
   });
 }
 
-document.getElementById("formTopup")
-.addEventListener("submit", function(e) {
-  e.preventDefault();
+// Mengambil produk dari database
+async function muatProduk() {
+  const pilihan = document.getElementById("product");
 
+  try {
+    const jawaban = await fetch("/api/products");
+
+    if (!jawaban.ok) {
+      throw new Error("Gagal mengambil produk");
+    }
+
+    daftarProduk = await jawaban.json();
+    tampilkanProduk();
+
+  } catch (kesalahan) {
+    pilihan.innerHTML =
+      '<option value="">Produk gagal dimuat</option>';
+  }
+}
+
+// Menampilkan produk sesuai game
+function tampilkanProduk() {
   const game = document.getElementById("game").value;
-  const id = document.getElementById("idGame").value;
-  const server = document.getElementById("server").value;
-  const nominal = document.getElementById("nominal").value;
-  const payment = document.getElementById("payment").value;
-  const nama = document.getElementById("nama").value;
+  const pilihan = document.getElementById("product");
 
-  const pesan =
-    "🔥 PESANAN KIBBY STORE 🔥\n\n" +
-    "Nama: " + nama + "\n" +
-    "Game: " + game + "\n" +
-    "ID Game: " + id + "\n" +
-    "Server: " + (server || "-") + "\n" +
-    "Nominal: " + nominal + "\n" +
-    "Pembayaran: " + payment + "\n\n" +
-    "Mohon konfirmasi pesanan saya.";
+  pilihan.innerHTML =
+    '<option value="">Pilih nominal top up</option>';
 
-  const nomor = "6288210649854";
+  const produkTerpilih = daftarProduk.filter(
+    produk => produk.game === game
+  );
 
-  const url = "https://wa.me/" + nomor +
-    "?text=" + encodeURIComponent(pesan);
+  produkTerpilih.forEach(produk => {
+    const opsi = document.createElement("option");
 
-  window.location.href = url;
-});
+    opsi.value = produk.id;
+    opsi.textContent = produk.name + " - Rp" +
+      Number(produk.price).toLocaleString("id-ID");
+
+    pilihan.appendChild(opsi);
+  });
+}
+
+document.getElementById("game").addEventListener(
+  "change",
+  tampilkanProduk
+);
+
+// Mengirim pesanan ke server Kibby Store
+document.getElementById("formTopup").addEventListener(
+  "submit",
+  async function(e) {
+    e.preventDefault();
+
+    const status = document.getElementById("statusPesanan");
+
+    status.textContent = "Sedang membuat pesanan...";
+
+    const dataPesanan = {
+      productId: Number(document.getElementById("product").value),
+      playerId: document.getElementById("idGame").value,
+      serverId: document.getElementById("server").value,
+      contact: document.getElementById("contact").value,
+      paymentMethod: document.getElementById("payment").value
+    };
+
+    try {
+      const jawaban = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dataPesanan)
+      });
+
+      const hasil = await jawaban.json();
+
+      if (!jawaban.ok) {
+        throw new Error(hasil.error || "Pesanan gagal dibuat");
+      }
+
+      status.textContent =
+        "Pesanan berhasil dibuat! Nomor pesanan: " +
+        hasil.orderId +
+        ". Pembayaran masih dalam mode demo.";
+
+    } catch (kesalahan) {
+      status.textContent = kesalahan.message;
+    }
+  }
+);
+
+// Memuat produk ketika halaman dibuka
+muatProduk();
 </script>
-
+  
 </body>
 </html>

@@ -4,249 +4,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KIBBY STORE | Cyber Gaming</title>
+<title>KIBBY STORE - Top Up Game</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html{scroll-behavior:smooth}
-
-body{
-  background:#070707;
-  color:white;
-  font-family:'Poppins',sans-serif;
-  overflow-x:hidden;
+html {
+  scroll-behavior: smooth;
 }
 
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 7%;
-  background:#101010;
-  border-bottom:1px solid #ff2020;
-  box-shadow:0 0 20px #ff000033;
+body {
+  background: #101010;
+  color: white;
+  font-family: 'Poppins', sans-serif;
 }
 
-.logo{
-  font-family:'Orbitron',sans-serif;
-  font-size:20px;
-  font-weight:900;
-  letter-spacing:1px;
+header {
+  background: #171717;
+  border-bottom: 2px solid #e51d2a;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.logo span{color:#ff2424}
-
-.fire{
-  display:inline-block;
-  animation:fire 0.7s infinite alternate;
-  filter:drop-shadow(0 0 10px red);
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
 }
 
-@keyframes fire{
-  from{transform:scale(1) rotate(-10deg)}
-  to{transform:scale(1.25) rotate(10deg)}
+.logo span {
+  color: #ff3030;
 }
 
-nav a{
-  color:#ddd;
-  text-decoration:none;
-  font-size:12px;
-  margin-left:15px;
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  margin-left: 12px;
 }
 
-nav a:hover{color:#ff2929}
-
-.hero{
-  min-height:480px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:55px 20px;
-  background:
-    radial-gradient(ellipse at center,#641111 0%,#240909 40%,#070707 75%);
-  position:relative;
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: radial-gradient(circle, #551010, #101010 75%);
 }
 
-.hero:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(
-    0deg,transparent 0px,transparent 3px,
-    #ffffff05 4px
-  );
-  pointer-events:none;
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(27px, 6vw, 44px);
+  line-height: 1.4;
 }
 
-.hero h1{
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(30px,7vw,55px);
-  font-weight:900;
-  text-shadow:0 0 20px #ff000099;
+.hero h1 span {
+  color: #ff3030;
 }
 
-.hero h1 span{color:#ff2929}
-
-.hero p{
-  margin-top:18px;
-  color:#bbb;
-  font-size:14px;
-  line-height:1.8;
+.hero p {
+  color: #ccc;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.8;
 }
 
-.main-btn{
-  display:inline-block;
-  margin-top:30px;
-  padding:14px 28px;
-  background:#ed2020;
-  color:white;
-  text-decoration:none;
-  font-family:'Orbitron',sans-serif;
-  font-size:12px;
-  font-weight:bold;
-  border-radius:5px;
-  box-shadow:0 0 18px #ff222277;
-  transition:.3s;
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: #e51d2a;
+  color: white;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 6px;
+  font-weight: bold;
 }
 
-.main-btn:hover{
-  transform:scale(1.08);
-  box-shadow:0 0 30px red;
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 18px;
 }
 
-.section{
-  padding:55px 7%;
+.title {
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  margin-bottom: 25px;
 }
 
-.section-title{
-  font-family:'Orbitron',sans-serif;
-  font-size:23px;
-  text-align:center;
-  margin-bottom:30px;
+.title span {
+  color: #ff3030;
 }
 
-.section-title span{color:#ff2929}
-
-.games{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:18px;
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
 }
 
-.game-card{
-  background:linear-gradient(145deg,#1b1b1b,#0c0c0c);
-  border:1px solid #3b1717;
-  border-radius:10px;
-  overflow:hidden;
-  text-align:center;
-  padding-bottom:18px;
-  transition:.3s;
+.game {
+  background: #1c1c1c;
+  border: 1px solid #492020;
+  border-radius: 10px;
+  text-align: center;
+  padding-bottom: 18px;
+  overflow: hidden;
+  transition: .3s;
 }
 
-.game-card:hover{
-  transform:translateY(-7px);
-  border-color:#ff2929;
-  box-shadow:0 0 20px #ff000044;
+.game:hover {
+  transform: translateY(-5px);
+  border-color: #ff3030;
+  box-shadow: 0 0 15px #ff303033;
 }
 
-.game-icon{
-  height:120px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:55px;
-  background:linear-gradient(135deg,#441010,#151515);
-  border-bottom:1px solid #522020;
+.game-icon {
+  background: #321010;
+  padding: 22px;
+  font-size: 42px;
 }
 
-.game-card h3{
-  font-size:14px;
-  margin:15px 5px 5px;
+.game h3 {
+  font-size: 13px;
+  margin: 13px 5px 5px;
 }
 
-.game-card p{
-  color:#999;
-  font-size:11px;
+.game p {
+  font-size: 11px;
+  color: #aaa;
 }
 
-.game-card a{
-  display:inline-block;
-  margin-top:15px;
-  background:#ed2222;
-  color:white;
-  padding:9px 18px;
-  border-radius:4px;
-  text-decoration:none;
-  font-size:11px;
-  font-weight:bold;
+.game button {
+  margin-top: 13px;
+  padding: 9px 18px;
+  background: #e51d2a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.features{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:15px;
+.form-box {
+  background: #1b1b1b;
+  border: 1px solid #492020;
+  padding: 22px;
+  border-radius: 10px;
+  max-width: 550px;
+  margin: auto;
 }
 
-.feature{
-  padding:22px;
-  background:#141414;
-  border:1px solid #351919;
-  border-radius:8px;
-  text-align:center;
+label {
+  display: block;
+  margin-top: 15px;
+  font-size: 13px;
 }
 
-.feature .emoji{
-  font-size:35px;
-  margin-bottom:12px;
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 7px;
+  background: #292929;
+  border: 1px solid #555;
+  border-radius: 5px;
+  color: white;
+  font-family: inherit;
 }
 
-.feature h3{
-  font-size:15px;
-  margin-bottom:8px;
-  color:#ff4545;
+input::placeholder {
+  color: #999;
 }
 
-.feature p{
-  color:#999;
-  font-size:12px;
-  line-height:1.6;
+.submit {
+  width: 100%;
+  margin-top: 22px;
+  padding: 14px;
+  background: #e51d2a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
 }
 
-.cta{
-  text-align:center;
-  background:linear-gradient(135deg,#350909,#100808);
-  border-top:1px solid #6b1717;
-  border-bottom:1px solid #6b1717;
+.benefit {
+  background: #1b1b1b;
+  border-left: 3px solid #e51d2a;
+  padding: 17px;
+  margin-bottom: 12px;
+  border-radius: 5px;
 }
 
-footer{
-  padding:30px 15px;
-  text-align:center;
-  background:#101010;
-  color:#888;
-  font-size:12px;
+.benefit h3 {
+  font-size: 15px;
+  color: #ff4545;
 }
 
-footer strong{
-  font-family:'Orbitron',sans-serif;
-  color:#ff2929;
-  font-size:17px;
+.benefit p {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 5px;
 }
 
-@media(max-width:480px){
-  header{padding:15px 4%}
-  .logo{font-size:16px}
-  nav a{margin-left:7px;font-size:10px}
-  .section{padding:40px 5%}
+footer {
+  text-align: center;
+  background: #171717;
+  border-top: 1px solid #e51d2a;
+  padding: 25px 15px;
+  color: #999;
+  font-size: 12px;
+}
+
+footer strong {
+  color: #ff3030;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+}
+
+@media(max-width:480px) {
+  header {
+    padding: 15px 4%;
+  }
+
+  .logo {
+    font-size: 16px;
+  }
+
+  nav a {
+    font-size: 10px;
+    margin-left: 6px;
+  }
 }
 </style>
 </head>
@@ -254,203 +248,183 @@ footer strong{
 <body>
 
 <header>
-  <div class="logo">
-    <span class="fire">🔥</span> KIBBY <span>STORE</span>
-  </div>
+  <div class="logo">🔥 KIBBY <span>STORE</span></div>
 
   <nav>
     <a href="#home">HOME</a>
     <a href="#games">GAME</a>
-    <a href="#about">ABOUT</a>
+    <a href="#order">ORDER</a>
   </nav>
 </header>
 
 <section class="hero" id="home">
-  <h1>WELCOME TO<br>
-    <span>KIBBY STORE</span>
-  </h1>
+  <h1>WELCOME TO<br><span>KIBBY STORE</span></h1>
 
   <p>
-    YOUR GAME, YOUR STYLE, YOUR VICTORY!<br>
-    Tempatnya para gamers mendapatkan pengalaman
-    top up yang praktis.
+    Tempat Top Up Game Favoritmu!<br>
+    Pilih game dan pesan dengan mudah.
   </p>
 
-  <a href="#games" class="main-btn">
-    ⚡ EXPLORE GAMES
-  </a>
+  <a href="#games" class="btn">PILIH GAME SEKARANG</a>
 </section>
 
-<section class="section" id="games">
-  <h2 class="section-title">
-    SELECT YOUR <span>GAME</span>
-  </h2>
+<section class="container" id="games">
+  <h2 class="title">PILIH <span>GAME</span></h2>
 
   <div class="games">
 
-    <div class="game-card">
+    <div class="game">
       <div class="game-icon">⚔️</div>
       <h3>MOBILE LEGENDS</h3>
       <p>Diamond MLBB</p>
-      <a href="#order">TOP UP</a>
+      <button onclick="pilihGame('Mobile Legends')">PILIH</button>
     </div>
 
-    <div class="game-card">
+    <div class="game">
       <div class="game-icon">🔥</div>
       <h3>FREE FIRE</h3>
-      <p>Diamond Free Fire</p>
-      <a href="#order">TOP UP</a>
+      <p>Diamond FF</p>
+      <button onclick="pilihGame('Free Fire')">PILIH</button>
     </div>
 
-    <div class="game-card">
+    <div class="game">
       <div class="game-icon">🎯</div>
       <h3>PUBG MOBILE</h3>
-      <p>Unknown Cash</p>
-      <a href="#order">TOP UP</a>
+      <p>UC PUBG</p>
+      <button onclick="pilihGame('PUBG Mobile')">PILIH</button>
     </div>
 
-    <div class="game-card">
+    <div class="game">
       <div class="game-icon">✨</div>
       <h3>GENSHIN IMPACT</h3>
       <p>Genesis Crystal</p>
-      <a href="#order">TOP UP</a>
+      <button onclick="pilihGame('Genshin Impact')">PILIH</button>
     </div>
 
-    <div class="game-card">
+    <div class="game">
       <div class="game-icon">🎮</div>
       <h3>ROBLOX</h3>
       <p>Robux</p>
-      <a href="#order">TOP UP</a>
+      <button onclick="pilihGame('Roblox')">PILIH</button>
     </div>
 
   </div>
 </section>
 
-<section class="section" id="about">
-  <h2 class="section-title">
-    WHY <span>KIBBY STORE?</span>
-  </h2>
+<section class="container" id="order">
+  <h2 class="title">FORM <span>TOP UP</span></h2>
 
-  <div class="features">
+  <div class="form-box">
 
-    <div class="feature">
-      <div class="emoji">⚡</div>
-      <h3>FAST SERVICE</h3>
-      <p>Pengalaman belanja yang praktis dan mudah.</p>
-    </div>
+    <form id="formTopup">
 
-    <div class="feature">
-      <div class="emoji">🔒</div>
-      <h3>SAFE SHOPPING</h3>
-      <p>Kenyamanan pelanggan menjadi prioritas.</p>
-    </div>
+      <label>Game</label>
+      <select id="game" required>
+        <option value="">Pilih Game</option>
+        <option>Mobile Legends</option>
+        <option>Free Fire</option>
+        <option>PUBG Mobile</option>
+        <option>Genshin Impact</option>
+        <option>Roblox</option>
+      </select>
 
-    <div class="feature">
-      <div class="emoji">🎮</div>
-      <h3>GAMER ZONE</h3>
-      <p>Pilihan game favorit dalam satu tempat.</p>
-    </div>
+      <label>ID Game / User ID</label>
+      <input id="idGame" type="text"
+        placeholder="Masukkan ID Game" required>
 
+      <label>Server / Zone ID (jika diperlukan)</label>
+      <input id="server" type="text"
+        placeholder="Masukkan Server ID (opsional)">
+
+      <label>Nominal Top Up</label>
+      <input id="nominal" type="text"
+        placeholder="Contoh: 86 Diamond / 100 Robux" required>
+
+      <label>Metode Pembayaran</label>
+      <select id="payment" required>
+        <option value="">Pilih Pembayaran</option>
+        <option>DANA</option>
+        <option>OVO</option>
+        <option>GoPay</option>
+        <option>Transfer Bank</option>
+        <option>QRIS</option>
+      </select>
+
+      <label>Nama Pemesan</label>
+      <input id="nama" type="text"
+        placeholder="Masukkan nama kamu" required>
+
+      <button class="submit" type="submit">
+        PESAN SEKARANG VIA WHATSAPP
+      </button>
+
+    </form>
   </div>
 </section>
 
-<section class="section cta" id="order">
-  <h2 class="section-title">
-    READY TO <span>LEVEL UP?</span>
-  </h2>
+<section class="container">
+  <h2 class="title">KENAPA <span>KIBBY STORE?</span></h2>
 
-  <p style="color:#aaa;font-size:13px">
-    Pilih game favoritmu dan nantikan layanan
-    top up Kibby Store.
-  </p>
+  <div class="benefit">
+    <h3>🔥 Banyak Pilihan Game</h3>
+    <p>Game favorit tersedia dalam satu tempat.</p>
+  </div>
+
+  <div class="benefit">
+    <h3>⚡ Pemesanan Mudah</h3>
+    <p>Isi formulir dan kirim pesanan melalui WhatsApp.</p>
+  </div>
+
+  <div class="benefit">
+    <h3>🎮 Untuk Para Gamers</h3>
+    <p>Tempat berkumpulnya kebutuhan gaming kamu.</p>
+  </div>
 </section>
 
 <footer>
   <strong>🔥 KIBBY STORE</strong>
-  <p style="margin-top:10px">
-    YOUR GAME, YOUR VICTORY!
-  </p>
-  <p style="margin-top:15px">
-    © 2027 KIBBY STORE. ALL RIGHTS RESERVED.
-  </p>
+  <p style="margin-top:10px">YOUR GAME, YOUR VICTORY!</p>
+  <p style="margin-top:10px">© 2027 Kibby Store</p>
 </footer>
 
-</body>
-
 <script>
-function pilih(nama) {
+function pilihGame(nama) {
   document.getElementById("game").value = nama;
-  document.getElementById("formTopup").scrollIntoView({
+
+  document.getElementById("order").scrollIntoView({
     behavior: "smooth"
   });
 }
 
-document.getElementById("formTopup").addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const game = document.getElementById("game").value;
-  const idGame = document.querySelector('input[placeholder="Masukkan ID Game"]').value;
-  const nominal = document.querySelectorAll("#formTopup select")[1].value;
-
-  const pesan = "PESANAN KIBBY STORE\n" +
-    "Game: " + game + "\n" +
-    "ID Game: " + idGame + "\n" +
-    "Nominal: " + nominal;
-
-  window.open(
-    "https://wa.me/6288210649854?text=" + encodeURIComponent(pesan),
-    "_blank"
-  );
-});
-</script>
-
-<section id="order" style="padding:25px;color:white;background:#111;">
-  <h2 style="color:#ff2929;text-align:center;">
-    FORM TOP UP KIBBY STORE
-  </h2>
-
-  <form id="formTopup">
-    <label>Pilih Game</label>
-    <select id="game" required>
-      <option value="">Pilih Game</option>
-      <option>Mobile Legends</option>
-      <option>Free Fire</option>
-      <option>PUBG Mobile</option>
-      <option>Genshin Impact</option>
-      <option>Roblox</option>
-    </select>
-
-    <label>ID Game</label>
-    <input id="idGame" placeholder="Masukkan ID Game" required>
-
-    <label>Nominal Top Up</label>
-    <select id="nominal" required>
-      <option value="">Pilih Nominal</option>
-      <option>Nominal 1</option>
-      <option>Nominal 2</option>
-      <option>Nominal 3</option>
-    </select>
-
-    <button type="submit">PESAN SEKARANG</button>
-  </form>
-</section>
-
-<script>
-document.getElementById("formTopup").addEventListener("submit", function(e) {
+document.getElementById("formTopup")
+.addEventListener("submit", function(e) {
   e.preventDefault();
 
   const game = document.getElementById("game").value;
   const id = document.getElementById("idGame").value;
+  const server = document.getElementById("server").value;
   const nominal = document.getElementById("nominal").value;
+  const payment = document.getElementById("payment").value;
+  const nama = document.getElementById("nama").value;
 
-  const pesan = "PESANAN KIBBY STORE\nGame: " + game +
-    "\nID Game: " + id + "\nNominal: " + nominal;
+  const pesan =
+    "🔥 PESANAN KIBBY STORE 🔥\n\n" +
+    "Nama: " + nama + "\n" +
+    "Game: " + game + "\n" +
+    "ID Game: " + id + "\n" +
+    "Server: " + (server || "-") + "\n" +
+    "Nominal: " + nominal + "\n" +
+    "Pembayaran: " + payment + "\n\n" +
+    "Mohon konfirmasi pesanan saya.";
 
-  window.open(
-    "https://wa.me/6288210649854?text=" +
-    encodeURIComponent(pesan),
-    "_blank"
-  );
+  const nomor = "6288210649854";
+
+  const url = "https://wa.me/" + nomor +
+    "?text=" + encodeURIComponent(pesan);
+
+  window.location.href = url;
 });
 </script>
+
+</body>
 </html>

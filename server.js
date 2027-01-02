@@ -9,6 +9,7 @@ const path = require("path");
 const supabase = require("./supabase");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT || 3000);
 const MOCK = String(process.env.MOCK_MODE || "true").toLowerCase() === "true";
 const SESSION_SECRET = process.env.SESSION_SECRET || "development-only-change-me";
